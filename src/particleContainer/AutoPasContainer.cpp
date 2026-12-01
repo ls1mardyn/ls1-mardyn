@@ -392,7 +392,7 @@ bool AutoPasContainer::rebuild(double *bBoxMin, double *bBoxMax) {
 					   << std::setw(valueOffset) << std::left << "Rule File "
 					   << ": " << _autopasContainer.getRuleFileName() << std::endl;
 
-	/// @todo return sendHaloAndLeavingTogether, (always false) for simplicity.
+	/// @todo return sendHaloAndLeavingTogether, (always false) for simplicity. If this changes, rebuildFilter must be adjusted.
 	return false;
 }
 
@@ -407,6 +407,19 @@ std::vector<Molecule> AutoPasContainer::rebuildFilter(double *bBoxMin, double *b
 	// check if autopas is already initialized
 	if (_autopasContainerIsInitialized) {
 		std::vector<Molecule> emigrants = _autopasContainer.resizeBox(boxMin, boxMax);
+
+		// Workaround for AutoPas (3.0.0): LogicHandler::resizeBox() only checks the particles stored in the container,
+		// not the owned particles in AutoPas' particle buffer. Particles land there through addParticle() e.g. leaving particles received from neighbours.
+		// Buffer particles outside of the new box would neither be returned nor sent and stay on this rank (resulting in a crash one step later in NeighbourCommunicationScheme).
+		// As resizeBox() already removed all container particles outside of the new box, this only finds buffer particles.
+		// Note: This can be removed if AutoPas' resizeBox() also checks its particle buffers.
+		for (auto iter = _autopasContainer.begin(autopas::IteratorBehavior::owned); iter.isValid(); ++iter) {
+			if (not iter->inBox(bBoxMin, bBoxMax)) {
+				emigrants.push_back(*iter);
+				_autopasContainer.deleteParticle(iter);
+			}
+		}
+
 		// TODO: maybe only force this if the box and num particles changed too much?
 		_autopasContainer.forceRetune();
 		return emigrants;

@@ -441,27 +441,11 @@ void GeneralDomainDecomposition::migrateParticles(Domain* domain, ParticleContai
 		NeighborAcquirer::acquireNeighbors(_domainLength, &ownDomain, desiredDomain, _comm);
 	if (moleculeContainer->isInvalidParticleReturner()) {
 		//AutoPas
-		#if false
-		{
-			//TODO: In rare cases, the code crashes when using Autopass. This can be reproduced by setting the load balancing input to the process rank.
-			//Note: This code would be faster than the alternative if it worked without errors
-			emigrants = moleculeContainer->rebuildFilter(newLocalDomain.min.data(), newLocalDomain.max.data());
-			for (auto& sender : sendNeighbors) {
-				sender.initSend(moleculeContainer, _comm, _mpiParticleType, LEAVING_ONLY, emigrants,
-								true , false);
-			}
+		emigrants = moleculeContainer->rebuildFilter(newLocalDomain.min.data(), newLocalDomain.max.data());
+		for (auto& sender : sendNeighbors) {
+			sender.initSend(moleculeContainer, _comm, _mpiParticleType, LEAVING_ONLY, emigrants,
+							true , false);
 		}
-		#else
-		{
-			std::vector<Molecule> dummy;
-			for (auto& sender : sendNeighbors) {
-				sender.initSend(moleculeContainer, _comm, _mpiParticleType, LEAVING_ONLY, dummy,
-								false /*don't use invalid particles*/, false /*do halo position change*/,
-								true /*removeFromContainer*/);
-			}
-			emigrants = moleculeContainer->rebuildFilter(newLocalDomain.min.data(), newLocalDomain.max.data());
-			}
-		#endif
 	} else {
 		//LinkedCells
 		std::vector<Molecule> dummy;
