@@ -251,9 +251,13 @@ public:
 		addV(addV_arr);
 	}
 
-	void Fljcenteradd(unsigned int i, double a[]) override { vadd(a[0], a[1], a[2]); }
+	// The only LJ center sits at the center of mass, so its force acts on the molecule directly and causes no torque.
+	void Fljcenteradd(unsigned int i, double a[]) override { Fadd(a); }
 
-	void Fljcentersub(unsigned int i, double a[]) override { vsub(a[0], a[1], a[2]); }
+	void Fljcentersub(unsigned int i, double a[]) override {
+		const double minusA[3] = {-a[0], -a[1], -a[2]};
+		Fadd(minusA);
+	}
 
 	void Fchargeadd(unsigned int i, double a[]) override {}
 
