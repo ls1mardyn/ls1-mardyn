@@ -188,6 +188,8 @@ private:
 	};
 
 	ParticlePropertiesLibrary<double, size_t> _particlePropertiesLibrary;
+	/** true if the LJ potentials are truncated and shifted. Determined when the ParticlePropertiesLibrary is set up. */
+	bool _useShift{false};
 
 #ifdef ENABLE_MPI
 	std::ofstream _logFile;
