@@ -208,11 +208,12 @@ $(function() {
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    };</div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span> </div>
 <div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    ParticlePropertiesLibrary&lt;double, size_t&gt; _particlePropertiesLibrary;</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span> </div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span><span class="preprocessor">#ifdef ENABLE_MPI</span></div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    std::ofstream _logFile;</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>};</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <span class="keywordtype">bool</span> _useShift{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span> </div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><span class="preprocessor">#ifdef ENABLE_MPI</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    std::ofstream _logFile;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>};</div>
 <div class="ttc" id="aclassAutoPasContainer_html"><div class="ttname"><a href="classAutoPasContainer.html">AutoPasContainer</a></div><div class="ttdef"><b>Definition:</b> AutoPasContainer.h:17</div></div>
 <div class="ttc" id="aclassAutoPasContainer_html_a02270cb039a573023e518ab4170af268"><div class="ttname"><a href="classAutoPasContainer.html#a02270cb039a573023e518ab4170af268">AutoPasContainer::updateBoundaryAndHaloMoleculeCaches</a></div><div class="ttdeci">void updateBoundaryAndHaloMoleculeCaches() override</div><div class="ttdoc">Update the caches of the molecules, that lie in the boundary or halo cells. The caches of boundary an...</div><div class="ttdef"><b>Definition:</b> AutoPasContainer.cpp:658</div></div>
 <div class="ttc" id="aclassAutoPasContainer_html_a37d8c6be098fec49f3b3fc135ee6e919"><div class="ttname"><a href="classAutoPasContainer.html#a37d8c6be098fec49f3b3fc135ee6e919">AutoPasContainer::setCutoff</a></div><div class="ttdeci">void setCutoff(double cutoff) override</div><div class="ttdef"><b>Definition:</b> AutoPasContainer.h:127</div></div>
@@ -245,7 +246,7 @@ $(function() {
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Dec 3 2026 11:03:09 for ls1-MarDyn by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.2
+Generated on Fri Dec 4 2026 18:26:06 for ls1-MarDyn by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.2
 </small></address>
 </body>
 </html>
