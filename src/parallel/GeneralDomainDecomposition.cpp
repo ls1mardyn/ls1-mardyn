@@ -128,7 +128,7 @@ void GeneralDomainDecomposition::readXML(XMLfileUnits& xmlconfig) {
 		if (_imbalanceThresholdCV < 0) {
 			//Coefficient of variation cannot be less than 0
 			std::ostringstream error_message;
-			error_message << "GeneralDomainDecomposition: imbalanceThresholdCV settion of " << _imbalanceThresholdCV << " is illogical (cannot be less than 0). Aborting! Please select a valid option!";
+			error_message << "GeneralDomainDecomposition: imbalanceThresholdCV setting of " << _imbalanceThresholdCV << " is illogical (cannot be less than 0). Aborting! Please select a valid option!";
 			MARDYN_EXIT(error_message.str());
 		}
 		_imbalanceThresholdMode = 1;
@@ -137,7 +137,7 @@ void GeneralDomainDecomposition::readXML(XMLfileUnits& xmlconfig) {
 		if (_imbalanceThresholdMinMax < 1) {
 			// max(data) / min(data) cannot be less than 1
 			std::ostringstream error_message;
-			error_message << "GeneralDomainDecomposition: imbalanceThresholdMinMax settion of " << _imbalanceThresholdMinMax << " is illogical (cannot be less than 1). Aborting! Please select a valid option!";
+			error_message << "GeneralDomainDecomposition: imbalanceThresholdMinMax setting of " << _imbalanceThresholdMinMax << " is illogical (cannot be less than 1). Aborting! Please select a valid option!";
 			MARDYN_EXIT(error_message.str());
 		}
 		_imbalanceThresholdMode = 2;
@@ -147,7 +147,7 @@ void GeneralDomainDecomposition::readXML(XMLfileUnits& xmlconfig) {
 	if (xmlconfig.getNodeValue("maximumRepeatedLoadChange", _maximumRepeatedLoadChange)) {
 		if (_maximumRepeatedLoadChange <= 0 || _maximumRepeatedLoadChange > 1) {
 			std::ostringstream error_message;
-			error_message << "GeneralDomainDecomposition: maximumRepeatedLoadChange settion of " << _maximumRepeatedLoadChange << " is illogical (It is not a percentage). Aborting! Please select a valid option!";
+			error_message << "GeneralDomainDecomposition: maximumRepeatedLoadChange setting of " << _maximumRepeatedLoadChange << " is illogical (It is not a percentage). Aborting! Please select a valid option!";
 			MARDYN_EXIT(error_message.str());
 		}
 		Log::global_log->info() << "GeneralDomainDecomposition: maximum Repeated LoadChange is active with the value: " << _maximumRepeatedLoadChange * 100 << "%" << std::endl;
@@ -162,9 +162,9 @@ void GeneralDomainDecomposition::readXML(XMLfileUnits& xmlconfig) {
 	}
 
 	if(xmlconfig.changecurrentnode("skinDims")) {
-		_skinDims[0] = xmlconfig.getNodeValue_int("x", 0);
-		_skinDims[1] = xmlconfig.getNodeValue_int("y", 0);
-		_skinDims[2] = xmlconfig.getNodeValue_int("z", 0);
+		_skinDims[0] = xmlconfig.getNodeValue_double("x", 0.);
+		_skinDims[1] = xmlconfig.getNodeValue_double("y", 0.);
+		_skinDims[2] = xmlconfig.getNodeValue_double("z", 0.);
 		if( _skinDims[0] < _skin or _skinDims[1] < _skin or _skinDims[2] < _skin){
 				std::ostringstream error_message;
 				error_message << "GeneralDomainDecomposition: Manual skin settings must not fall below the boundaries specified by the datastructure. " << std::endl;
@@ -342,24 +342,29 @@ void GeneralDomainDecomposition::balanceAndExchange(double lastTraversalTime, bo
 			rebalance(averageLastTraversalTime, moleculeContainer, domain);
 		}
 		else {
-			Log::global_log->info() << "GeneralDomainDecomposition: Skiping rebalancing" << std::endl;
+			Log::global_log->info() << "GeneralDomainDecomposition: Skipping rebalancing" << std::endl;
+			exchangeWithoutRebalancing(moleculeContainer, domain);
 		}
-		
+
 	} else {
-		if (sendLeavingWithCopies()) {
-			Log::global_log->debug() << "GeneralDomainDecomposition: Sending Leaving and Halos." << std::endl;
-			DomainDecompMPIBase::exchangeMoleculesMPI(moleculeContainer, domain, LEAVING_AND_HALO_COPIES);
-		} else {
-			Log::global_log->debug() << "GeneralDomainDecomposition: Sending Leaving." << std::endl;
-			DomainDecompMPIBase::exchangeMoleculesMPI(moleculeContainer, domain, LEAVING_ONLY);
-			#ifndef MARDYN_AUTOPAS
-				moleculeContainer->deleteOuterParticles();
-			#endif
-			Log::global_log->debug() << "GeneralDomainDecomposition: Sending Halos." << std::endl;
-			DomainDecompMPIBase::exchangeMoleculesMPI(moleculeContainer, domain, HALO_COPIES);
-		}
+		exchangeWithoutRebalancing(moleculeContainer, domain);
 	}
-	++_steps;		
+	++_steps;
+}
+
+void GeneralDomainDecomposition::exchangeWithoutRebalancing(ParticleContainer* moleculeContainer, Domain* domain) {
+	if (sendLeavingWithCopies()) {
+		Log::global_log->debug() << "GeneralDomainDecomposition: Sending Leaving and Halos." << std::endl;
+		DomainDecompMPIBase::exchangeMoleculesMPI(moleculeContainer, domain, LEAVING_AND_HALO_COPIES);
+	} else {
+		Log::global_log->debug() << "GeneralDomainDecomposition: Sending Leaving." << std::endl;
+		DomainDecompMPIBase::exchangeMoleculesMPI(moleculeContainer, domain, LEAVING_ONLY);
+		#ifndef MARDYN_AUTOPAS
+			moleculeContainer->deleteOuterParticles();
+		#endif
+		Log::global_log->debug() << "GeneralDomainDecomposition: Sending Halos." << std::endl;
+		DomainDecompMPIBase::exchangeMoleculesMPI(moleculeContainer, domain, HALO_COPIES);
+	}
 }
 
 void GeneralDomainDecomposition::initCommunicationPartners(Domain* domain, ParticleContainer* moleculeContainer) { 
@@ -454,7 +459,7 @@ void GeneralDomainDecomposition::migrateParticles(Domain* domain, ParticleContai
 							false /*don't use invalid particles*/, false /*do halo position change*/,
 							true /*removeFromContainer*/);
 		}
-		//Note: Changing the domain of the LinkedCells container that contains particles may results in the deletion of particles. 
+		//Note: Changing the domain of the LinkedCells container that contains particles may result in the deletion of particles. 
 		std::vector<Molecule> ownMolecules{};
 		ownMolecules.reserve(moleculeContainer->getNumberOfParticles());
 		for (auto iter = moleculeContainer->iterator(ParticleIterator::ONLY_INNER_AND_BOUNDARY); iter.isValid(); ++iter) {
@@ -530,11 +535,11 @@ void GeneralDomainDecomposition::checkMinimalDomainSize(double minimalDomainBoun
 		const char* axisName = axisNames[i];
 		if (_minimalDomainSize[i] < (minimalDomainBoundary + _skin) or _minimalDomainSize[i] > _localDomain.max[i] - _localDomain.min[i]) {
 			std::ostringstream error_message;
-			error_message << "GeneralDomainDecomposition: The specified minimal Domain Size is invalid. on the " << axisName << "-axis.Aborting." << std::endl;
+			error_message << "GeneralDomainDecomposition: The specified minimal Domain Size is invalid on the " << axisName << "-axis. Aborting." << std::endl;
 			MARDYN_EXIT(error_message.str());
 		}
 		if (_minimalDomainSize[i] < minimalDomainBoundary + _skinDims[i]) {
-			Log::global_log->warning() << "GeneralDomainDecomposition: For the current minimal Domain Size, violates the specified skinDims on the " << axisName << "-axis. " << std::endl;
+			Log::global_log->warning() << "GeneralDomainDecomposition: The current minimal Domain Size violates the specified skinDims on the " << axisName << "-axis. " << std::endl;
 		}
 		if (isNearRel(_minimalDomainSize[i], minimalDomainBoundary)) {
 			Log::global_log->warning() << "GeneralDomainDecomposition: For the current minimal Domain Size, the load balancer can reduce the domain to the absolute minimum on the " << axisName << "-axis. " << std::endl;
@@ -609,8 +614,8 @@ double GeneralDomainDecomposition::domainDecompositionPercentageOfRepeatedChange
 	_proposedDomainDecompositionChange.clear();
 
 	if (total_volume == 0.0) {
-		Log::global_log->error() << "GeneralDomainDecomposition: maximumRepeatedLoadChange calculated a value that should be impossible. Featcher is disabled for the currently running process." << std::endl;
-		return 0.0;
+		// Neither the previous nor the proposed change moves any volume (e.g. latched to the same grid),
+		return 0.0; // nothing is repeated.
 	}
     return total_intersection / total_volume;
 }

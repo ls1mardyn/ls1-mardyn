@@ -39,7 +39,85 @@ public:
 	// documentation see base class (DomainDecompBase.h)
 	~GeneralDomainDecomposition() override;
 
-	// Read in XML configuration for GeneralDomainDecomposition and all its included objects.
+	/** @brief Read in XML configuration for GeneralDomainDecomposition and all its included objects.
+	 *
+	 * The following xml object structure is handled by this method.
+	 * All settings are optional unless marked as required. Optional settings that are not set use their default.
+	 * \code{.xml}
+	   <parallelisation type="GeneralDomainDecomposition">
+	     <!-- timerForLoad, timerForLoad_AveragingLength and boundaries are handled by Simulation -->
+
+	     <!-- Settings handled by DomainDecompMPIBase. CommunicationScheme is ignored, direct-pp is always used.
+	          With AutoPas, the full shell (fs) zonal method is used. -->
+	     <!-- Use non-blocking (overlapping) collective communication for the global values. Requires MPI 3.
+	          Default: no -->
+	     <overlappingCollectives>yes OR no</overlappingCollectives>
+	     <!-- Time step from which the overlapping collectives are used. Only read if overlappingCollectives is enabled.
+	          Default: 5 -->
+	     <overlappingStartAtStep>UINT</overlappingStartAtStep>
+	     <!-- Exchange particles with the own process (e.g. periodic boundary with only one process in a dimension)
+	          locally instead of via MPI.
+	          Default: yes -->
+	     <useSequentialFallback>yes OR no</useSequentialFallback>
+
+	     <!-- Number of time steps between two rebalancing attempts after the initial phase.
+	          Default: 10000 -->
+	     <updateFrequency>UINT</updateFrequency>
+	     <!-- Number of time steps of the initial phase, in which initialPhaseFrequency is used instead of updateFrequency.
+	          Default: 0 (no initial phase) -->
+	     <initialPhaseTime>UINT</initialPhaseTime>
+	     <!-- Number of time steps between two rebalancing attempts during the initial phase.
+	          Default: 500 -->
+	     <initialPhaseFrequency>UINT</initialPhaseFrequency>
+
+	     <!-- Imbalance thresholds, at most one of them may be set. A rebalancing attempt is only carried out if the
+	          imbalance of the load (lastTraversalTime) of all processes is larger than the threshold. Otherwise the
+	          rebalancing is skipped and a normal particle exchange is performed.
+	          Default: 0 (disabled, every rebalancing attempt is carried out) -->
+	     <!-- Threshold for the coefficient of variation (standard deviation / mean) of the load. Must be > 0. -->
+	     <imbalanceThresholdCV>DOUBLE</imbalanceThresholdCV>
+	     <!-- Threshold for the maximum divided by the minimum of the load. Must be >= 1. -->
+	     <imbalanceThresholdMinMax>DOUBLE</imbalanceThresholdMinMax>
+
+	     <!-- Maximum allowed geometric similarity (intersection over union) between the previous change and the proposed
+	          change of the domain decomposition. A value of 1 means that the proposed change undoes the previous change.
+	          Proposed changes with a higher similarity are discarded, and a normal particle exchange is performed.
+	          Range: (0, 1]. Default: 1 (disabled) -->
+	     <maximumRepeatedLoadChange>DOUBLE</maximumRepeatedLoadChange>
+
+	     <!-- Number of processes in each dimension. The product must be equal to the number of processes.
+	          A value of 0 lets MPI choose this dimension, a missing value counts as 0.
+	          Default: (chosen by MPI_Dims_create) -->
+	     <MPIGridDims><x>INT</x><y>INT</y><z>INT</z></MPIGridDims>
+
+	     <!-- By default, the minimal domain size is the skin of the datastructure plus cutoff (AutoPas) or plus
+	          2 * cutoff (otherwise). skinDims replaces the skin of the datastructure in this sum, separately for each
+	          dimension. The datastructure itself is not affected. All three values must be set and must not be smaller
+	          than the skin of the datastructure.
+	          Default: skin of the datastructure in each dimension -->
+	     <skinDims><x>DOUBLE</x><y>DOUBLE</y><z>DOUBLE</z></skinDims>
+
+	     <!-- Grid to which the boundaries of the subdomains are latched. Either one value for all dimensions or three
+	          comma separated values for x, y and z. Also sets the minimal domain size to the grid size. Unless
+	          minimalDomainSize is set, each value must therefore be at least the skin of the datastructure plus cutoff
+	          (AutoPas) or plus 2 * cutoff (otherwise), and must not be larger than the initial subdomain.
+	          Default: not set (no latching) -->
+	     <gridSize>DOUBLE OR DOUBLE,DOUBLE,DOUBLE</gridSize>
+
+	     <!-- Minimal size of a subdomain in each dimension. Overwrites the minimal domain size derived from skinDims or
+	          gridSize. All three values must be set. Each value must be at least the skin of the datastructure plus
+	          cutoff (AutoPas) or plus 2 * cutoff (otherwise), and must not be larger than the initial subdomain.
+	          Default: derived from skinDims or gridSize -->
+	     <minimalDomainSize><x>DOUBLE</x><y>DOUBLE</y><z>DOUBLE</z></minimalDomainSize>
+
+	     <!-- Required. Load balancer used for the rebalancing. Currently only type="ALL" is supported. -->
+	     <loadBalancer type="ALL">
+	       <!-- Settings of the ALL load balancer, documented in ALLLoadBalancer::readXML() -->
+	     </loadBalancer>
+	   </parallelisation>
+	   \endcode
+	 * @see ALLLoadBalancer::readXML() for the settings of the ALL load balancer.
+	 */
 	void readXML(XMLfileUnits& xmlconfig) override;
 
 	// documentation see base class (DomainDecompBase.h)
@@ -103,19 +181,19 @@ private:
 	void initMPIGridDims();
 
 	/**
-	 * Return the coefficients of variation (CV) also known as relative standard deviation (RSD)
+	 * Returns the coefficient of variation (CV), also known as relative standard deviation (RSD).
 	 * The coefficient of variation is calculated by dividing the standard deviation by the mean
 	 * @param data array of double
 	 * @param size size of array
-	 * @return coefficients of variation 
+	 * @return coefficient of variation
 	 */
 	double getCV(double* data, const int size) const noexcept;
 	
 	/** 
-	 * Return the Max divided Min of an array
+	 * Returns the maximum divided by the minimum of an array.
 	 * @param data array of double
 	 * @param size size of array
-	 * @return Max divided Min
+	 * @return maximum divided by minimum
 	 */
 	double getMaxdivMin(double* data, const int size) const noexcept; 
 
@@ -135,7 +213,14 @@ private:
 	void rebalance(double lastTraversalTime, ParticleContainer* moleculeContainer, Domain* domain);
 
 	/**
-	 * Exchange the particles, s.t., particles are withing the particleContainer of the process they belong to.
+	 * Exchanges leaving and halo particles without rebalancing.
+	 * @param moleculeContainer
+	 * @param domain
+	 */
+	void exchangeWithoutRebalancing(ParticleContainer* moleculeContainer, Domain* domain);
+
+	/**
+	 * Exchange the particles, s.t., particles are within the particleContainer of the process they belong to.
 	 * This function will rebuild the particleContainer.
 	 * @param domain
 	 * @param particleContainer
@@ -172,7 +257,7 @@ private:
 	 * The function builds a global view of the domain decomposition for the specified objective.
 	 * @param proposedLocalDomain new proposed subdomain
 	 * @throws MARDYN_EXIT if MPI communication problems
-	 * @return True if Either Rebalance is sensible or the Featcher is disabled.
+	 * @return True if either the rebalance is sensible or the feature is disabled.
 	 */
 	bool checkForSensibleRebalance(const DomainBox& proposedLocalDomain);
 
@@ -185,7 +270,7 @@ private:
 	DomainBox reviseNewRebalance(DomainBox proposedLocalDomain) noexcept;
 
 	/**
-	 * checked whether the data in _minimalDomainSize is valid
+	 * Checks whether the data in _minimalDomainSize is valid.
 	 * @throws MARDYN_EXIT if invalid minimum domain boundary settings
 	 * @param minimalDomainBoundary minimal DomainSize in each dimension
 	 */
@@ -226,7 +311,7 @@ private:
 	DomainBox _localDomain{}; // The currently used local domain
 	DomainBox _proposedLocalDomain{}; // The proposed version of the local domain used, without modifications
 
-	//skin is exending minimum domain size for _minimalDomainSize
+	// skin is extending the minimum domain size for _minimalDomainSize
 	double _skin; //is passed upon instantiation; defined by ParticleContainer settings
 	DomainPoint _skinDims;  
 	std::vector<double> _minimalDomainSize = {0., 0., 0.};
@@ -234,7 +319,7 @@ private:
 	DomainPoint _domainLength;
 	double _cutoffRadius;
 	
-	// Setting for the funtion checkRebalancing
+	// Settings for the function checkRebalancing
 	size_t _steps{0};
 	size_t _rebuildFrequency{10000};
 	size_t _initPhase{0};
