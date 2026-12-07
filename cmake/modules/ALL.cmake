@@ -16,9 +16,9 @@ if(ENABLE_ALLLBL)
                 URL_HASH MD5=0913414f33a0d8b7c6f77ac08e2fbc34
         )
     else()
-        set(ALLRepoPath https://gitlab.version.fz-juelich.de/SLMS/loadbalancing.git)
+        set(ALLRepoPath https://gitlab.jsc.fz-juelich.de/SLMS/loadbalancing.git)
         if (GIT_SUBMODULES_SSH)
-            set(ALLRepoPath git@gitlab.version.fz-juelich.de:10022/SLMS/loadbalancing.git)
+            set(ALLRepoPath git@gitlab.jsc.fz-juelich.de:SLMS/loadbalancing.git)
         endif ()
 
         FetchContent_Declare(
@@ -28,7 +28,7 @@ if(ENABLE_ALLLBL)
         )
     endif()
 
-    # Get autopas source and binary directories from CMake project
+    # Get ALL source and binary directories from CMake project
     FetchContent_GetProperties(allfetch)
 
     if (NOT allfetch_POPULATED)

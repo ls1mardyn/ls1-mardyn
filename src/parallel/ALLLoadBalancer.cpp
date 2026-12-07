@@ -18,7 +18,7 @@ ALLLoadBalancer::ALLLoadBalancer(MPI_Comm comm, DomainGridPoint globalSize, std:
 
 void ALLLoadBalancer::readXML(XMLfileUnits& xmlconfig){
 	ALL::LB_t mode = ALL::LB_t::UNIMPLEMENTED;
-	double gamma = 4;
+	double gamma = 4; //is the correction factor
 
 	std::string loadBalancer("STAGGERED");
 	xmlconfig.getNodeValue("mode", loadBalancer);
@@ -27,32 +27,33 @@ void ALLLoadBalancer::readXML(XMLfileUnits& xmlconfig){
 		mode = ALL::LB_t::STAGGERED;
 	} else if (loadBalancer == "TENSOR") {
 		mode = ALL::LB_t::TENSOR;
-	} else if (loadBalancer == "FORCEBASED") {
-		mode = ALL::LB_t::FORCEBASED; // has not been fully tested in LS1-Mardyn and may produce unexpected performance results
-	} else if (loadBalancer == "ALL_VORONOI_ACTIVE") {
-		#ifdef ALL_VORONOI_ACTIVE
-			mode = ALL::LB_t::VORONOI; // has not been fully tested in LS1-Mardyn and may produce unexpected performance results
-		#else
-			std::ostringstream error_message;
-			error_message << "ALLLoadBalancer: ALL libery has VORONOI not active. Aborting! Please select a valid option!";
-			MARDYN_EXIT(error_message.str());
-		#endif
-	} else if (loadBalancer == "HISTOGRAM") {
-		mode = ALL::LB_t::HISTOGRAM;  // has not been fully tested in LS1-Mardyn and may produce unexpected performance results
 	} else if (loadBalancer == "TENSOR_MAX") {
 		mode = ALL::LB_t::TENSOR_MAX;  // has not been fully tested in LS1-Mardyn and may produce unexpected performance results
+	} else if (loadBalancer == "FORCEBASED" or loadBalancer == "ALL_VORONOI_ACTIVE" or loadBalancer == "HISTOGRAM") {
+		std::ostringstream error_message;
+		error_message << "ALLLoadBalancer: The load balancer " << loadBalancer << " is not supported by ls1-mardyn. Aborting! Please select a valid option!";
+		MARDYN_EXIT(error_message.str());
 	} else {
 		std::ostringstream error_message;
 		error_message << "ALLLoadBalancer: Unsupported load balancer " << loadBalancer << " was selected. Aborting! Please select a valid option!";
 		MARDYN_EXIT(error_message.str());
 	}
 
-	//gamma is used as a correction factor if required by the selected balancing method
-	xmlconfig.getNodeValue("gamma", gamma);
+	//By default, ALL calculates gamma automatically in each balancing step and ignores the given value.
+	const bool gammaIsSet = xmlconfig.getNodeValue("gamma", gamma);
+	if (gammaIsSet) {
+		if (gamma <= 0) {
+			std::ostringstream error_message;
+			error_message << "ALLLoadBalancer: gamma setting of " << gamma << " is illogical (must be greater than 0). Aborting! Please select a valid option!";
+			MARDYN_EXIT(error_message.str());
+		}
+		Log::global_log->info() << "ALLLoadBalancer: using the " << loadBalancer << " load balancer with gamma of " << gamma << std::endl;
+	} else {
+		Log::global_log->info() << "ALLLoadBalancer: using the " << loadBalancer << " load balancer with automatically calculated gamma" << std::endl;
+	}
 
-	Log::global_log->info() << "ALLLoadBalancer: using the " << loadBalancer << " load balancer with gamma of " << gamma << std::endl;
-
-	_all = std::make_unique<ALL::ALL<double, double>>(ALL::TENSOR, DIMgeom, gamma);
+	_all = std::make_unique<ALL::ALL<double, double>>(mode, DIMgeom, gamma);
+	_all->setGammaAutoCalc(not gammaIsSet);
 	_all->setCommunicator(_comm);
 	_all->setMinDomainSize(_minimalDomainSize);
     _all->setup();
