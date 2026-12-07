@@ -12,23 +12,23 @@ if(ENABLE_ALLLBL)
     if(ALLLBL_USE_BUNDLED)
         FetchContent_Declare(
                 allfetch
-                URL ${MarDyn_SOURCE_DIR}/libs/ALL_d16796dc.zip
-                URL_HASH MD5=956315034d9d46d4d03741a6669a6dec
+                URL ${MarDyn_SOURCE_DIR}/libs/loadbalancing-v0.9.4.zip
+                URL_HASH MD5=0913414f33a0d8b7c6f77ac08e2fbc34
         )
     else()
-        set(ALLRepoPath https://gitlab.version.fz-juelich.de/SLMS/loadbalancing.git)
+        set(ALLRepoPath https://gitlab.jsc.fz-juelich.de/SLMS/loadbalancing.git)
         if (GIT_SUBMODULES_SSH)
-            set(ALLRepoPath git@gitlab.version.fz-juelich.de:10022/SLMS/loadbalancing.git)
+            set(ALLRepoPath git@gitlab.jsc.fz-juelich.de:SLMS/loadbalancing.git)
         endif ()
 
         FetchContent_Declare(
                 allfetch
                 GIT_REPOSITORY ${ALLRepoPath}
-                GIT_TAG d16796dc
+                GIT_TAG v0.9.4
         )
     endif()
 
-    # Get autopas source and binary directories from CMake project
+    # Get ALL source and binary directories from CMake project
     FetchContent_GetProperties(allfetch)
 
     if (NOT allfetch_POPULATED)
