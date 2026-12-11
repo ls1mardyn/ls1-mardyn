@@ -101,6 +101,8 @@ class ParticleContainerToBasisWrapper : public ParticleContainer {
 
 	void deleteMolecule(ParticleIterator &moleculeIter, const bool& rebuildCaches) override {}
 
+	void deleteMolecule(RegionParticleIterator &moleculeIter, const bool& rebuildCaches) override {}
+
 	double getEnergy(ParticlePairsHandler* particlePairsHandler, Molecule* m1, CellProcessor& cellProcessor) override {
 		return 0.0;
 	}

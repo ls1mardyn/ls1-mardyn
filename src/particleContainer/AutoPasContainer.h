@@ -98,6 +98,8 @@ public:
 
 	void deleteMolecule(ParticleIterator &moleculeIter, const bool &rebuildCaches) override;
 
+	void deleteMolecule(RegionParticleIterator &moleculeIter, const bool &rebuildCaches) override;
+
 	double getEnergy(ParticlePairsHandler *particlePairsHandler, Molecule *m1, CellProcessor &cellProcessor) override;
 
 	void updateInnerMoleculeCaches() override;

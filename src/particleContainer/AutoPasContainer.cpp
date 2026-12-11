@@ -639,6 +639,10 @@ void AutoPasContainer::deleteMolecule(ParticleIterator &moleculeIter, const bool
 	_autopasContainer.deleteParticle(moleculeIter);
 }
 
+void AutoPasContainer::deleteMolecule(RegionParticleIterator &moleculeIter, const bool & /*rebuildCaches*/) {
+	_autopasContainer.deleteParticle(moleculeIter);
+}
+
 double AutoPasContainer::getEnergy(ParticlePairsHandler *particlePairsHandler, Molecule *m1,
 								   CellProcessor &cellProcessor) {
 	throw std::runtime_error("AutoPasContainer::getEnergy() not yet implemented");

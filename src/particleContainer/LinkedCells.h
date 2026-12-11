@@ -196,6 +196,9 @@ public:
 	void setCutoff(double rc) override { _cutoffRadius = rc; }
 
 	void deleteMolecule(ParticleIterator &moleculeIter, const bool& rebuildCaches) override;
+
+	void deleteMolecule(RegionParticleIterator &moleculeIter, const bool& rebuildCaches) override;
+
 	/* TODO: The particle container should not contain any physics, search a new place for this. */
 	double getEnergy(ParticlePairsHandler* particlePairsHandler, Molecule* m1, CellProcessor& cellProcessor) override;
 
