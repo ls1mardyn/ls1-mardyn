@@ -12,30 +12,32 @@ if(ENABLE_ALLLBL)
     if(ALLLBL_USE_BUNDLED)
         FetchContent_Declare(
                 allfetch
-                URL ${MarDyn_SOURCE_DIR}/libs/ALL_d16796dc.zip
-                URL_HASH MD5=956315034d9d46d4d03741a6669a6dec
+                URL ${MarDyn_SOURCE_DIR}/libs/ALL_v0.9.4.zip
+                URL_HASH SHA256=0ed697e547a618585900f90e760d15b46b9af775c1de944422e512e5435ab18f
+                DOWNLOAD_EXTRACT_TIMESTAMP TRUE
         )
     else()
-        set(ALLRepoPath https://gitlab.version.fz-juelich.de/SLMS/loadbalancing.git)
+        # Select https (default) or ssh path.
+        set(ALLRepoPath https://gitlab.jsc.fz-juelich.de/SLMS/loadbalancing.git)
         if (GIT_SUBMODULES_SSH)
-            set(ALLRepoPath git@gitlab.version.fz-juelich.de:10022/SLMS/loadbalancing.git)
+            set(ALLRepoPath git@gitlab.jsc.fz-juelich.de:SLMS/loadbalancing.git)
         endif ()
+
+        set(ALL_TAG v0.9.4 CACHE STRING "ALL Git tag or commit id to use")
 
         FetchContent_Declare(
                 allfetch
                 GIT_REPOSITORY ${ALLRepoPath}
-                GIT_TAG d16796dc
+                GIT_TAG ${ALL_TAG}
         )
     endif()
 
-    # Get autopas source and binary directories from CMake project
+    # Get ALL source and binary directories from CMake project
     FetchContent_GetProperties(allfetch)
 
     if (NOT allfetch_POPULATED)
-        FetchContent_Populate(ALLfetch)
-
-        add_library(ALL INTERFACE)
-        target_include_directories(ALL INTERFACE ${allfetch_SOURCE_DIR}/include/)
+        FetchContent_Populate(allfetch)
+        add_subdirectory(${allfetch_SOURCE_DIR} ${allfetch_BINARY_DIR} EXCLUDE_FROM_ALL)
     endif ()
     set(ALL_LIB "ALL")
 else()
