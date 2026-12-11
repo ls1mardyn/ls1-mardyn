@@ -23,8 +23,8 @@ if (ENABLE_AUTOPAS)
     # translate ls1 vectorization settings to AutoPas'
     set(AUTOPAS_USE_AUTOVEC ${USE_VECTORIZATION} CACHE BOOL "Set via USE_VECTORIZATION" FORCE)
 
-    # Version from November 23rd, 2026. Includes PMT energy measurements, dynamic rebuilding and 3-body interactions.
-    set(AUTOPAS_TAG 9089f88ba748e7945d9310581f620a553c27381b CACHE STRING "AutoPas Git tag or commit id to use")
+    # Version from December 11th, 2026. Includes PMT energy measurements, dynamic rebuilding and 3-body interactions.
+    set(AUTOPAS_TAG 4d9a7e5e88a1f6c243a0626f3bce7a8d15efeee4 CACHE STRING "AutoPas Git tag or commit id to use")
 
     FetchContent_Declare(
             autopasfetch
