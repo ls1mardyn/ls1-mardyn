@@ -25,8 +25,8 @@ public:
 	std::array<bool, 3> getCoversWholeDomain() override { return _coversWholeDomain; }
 
 private:
-	ALL<double, double> _all;
-	using Point = ALL_Point<double>;
+	ALL::ALL<double, double> _all;
+	using Point = ALL::Point<double>;
 	std::array<double, 3> _minimalPartitionSize{};
 	std::array<bool, 3> _coversWholeDomain{};
 };

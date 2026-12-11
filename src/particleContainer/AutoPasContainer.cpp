@@ -560,10 +560,9 @@ void AutoPasContainer::traverseCells(CellProcessor &cellProcessor) {
 	if (dynamic_cast<VectorizedCellProcessor *>(&cellProcessor) or
 		dynamic_cast<LegacyCellProcessor *>(&cellProcessor)) {
 		// only initialize ppl if it is empty
-		bool hasShift = false;
-		bool hasNoShift = false;
-
 		if (_particlePropertiesLibrary.getNumberRegisteredSiteTypes() == 0) {
+			bool hasShift = false;
+			bool hasNoShift = false;
 			const auto components = global_simulation->getEnsemble()->getComponents();
 			for (const auto &c : *components) {
 				_particlePropertiesLibrary.addSiteType(c.getLookUpId(),c.ljcenter(0).m());
@@ -588,13 +587,14 @@ void AutoPasContainer::traverseCells(CellProcessor &cellProcessor) {
 					hasNoShift = true;
 				}
 			}
+			if (hasShift and hasNoShift) {
+				// if some particles require shifting and some don't:
+				// throw an error, as AutoPas does not support this, yet.
+				throw std::runtime_error("AutoPas does not support mixed shifting state!");
+			}
+			_useShift = hasShift;
 		}
-		if (hasShift and hasNoShift) {
-			// if some particles require shifting and some don't:
-			// throw an error, as AutoPas does not support this, yet.
-			throw std::runtime_error("AutoPas does not support mixed shifting state!");
-		}
-		if (hasShift) {
+		if (_useShift) {
 			traverseTemplateHelper</*shifting*/ true>();
 		} else {
 			traverseTemplateHelper</*shifting*/ false>();
