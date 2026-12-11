@@ -92,15 +92,15 @@ $(function() {
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classALLLoadBalancer.html#a66ba78cc456fa560a8abedf38c4f5b0c">   25</a></span>    std::array&lt;bool, 3&gt; <a class="code hl_function" href="classALLLoadBalancer.html#a66ba78cc456fa560a8abedf38c4f5b0c">getCoversWholeDomain</a>()<span class="keyword"> override </span>{ <span class="keywordflow">return</span> _coversWholeDomain; }</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    ALL&lt;double, double&gt; _all;</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keyword">using</span> Point = ALL_Point&lt;double&gt;;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    ALL::ALL&lt;double, double&gt; _all;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keyword">using</span> Point = ALL::Point&lt;double&gt;;</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    std::array&lt;double, 3&gt; _minimalPartitionSize{};</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    std::array&lt;bool, 3&gt; _coversWholeDomain{};</div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>};</div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aLoadBalancer_8h_html"><div class="ttname"><a href="LoadBalancer_8h.html">LoadBalancer.h</a></div></div>
 <div class="ttc" id="aclassALLLoadBalancer_html"><div class="ttname"><a href="classALLLoadBalancer.html">ALLLoadBalancer</a></div><div class="ttdef"><b>Definition:</b> ALLLoadBalancer.h:13</div></div>
-<div class="ttc" id="aclassALLLoadBalancer_html_a57cbc34b91a968aeb934096976f1dd36"><div class="ttname"><a href="classALLLoadBalancer.html#a57cbc34b91a968aeb934096976f1dd36">ALLLoadBalancer::rebalance</a></div><div class="ttdeci">std::tuple&lt; std::array&lt; double, 3 &gt;, std::array&lt; double, 3 &gt; &gt; rebalance(double work) override</div><div class="ttdef"><b>Definition:</b> ALLLoadBalancer.cpp:27</div></div>
+<div class="ttc" id="aclassALLLoadBalancer_html_a57cbc34b91a968aeb934096976f1dd36"><div class="ttname"><a href="classALLLoadBalancer.html#a57cbc34b91a968aeb934096976f1dd36">ALLLoadBalancer::rebalance</a></div><div class="ttdeci">std::tuple&lt; std::array&lt; double, 3 &gt;, std::array&lt; double, 3 &gt; &gt; rebalance(double work) override</div><div class="ttdef"><b>Definition:</b> ALLLoadBalancer.cpp:29</div></div>
 <div class="ttc" id="aclassALLLoadBalancer_html_a66ba78cc456fa560a8abedf38c4f5b0c"><div class="ttname"><a href="classALLLoadBalancer.html#a66ba78cc456fa560a8abedf38c4f5b0c">ALLLoadBalancer::getCoversWholeDomain</a></div><div class="ttdeci">std::array&lt; bool, 3 &gt; getCoversWholeDomain() override</div><div class="ttdef"><b>Definition:</b> ALLLoadBalancer.h:25</div></div>
 <div class="ttc" id="aclassALLLoadBalancer_html_ad7072ce23deba5cb2aaa57a55cdff116"><div class="ttname"><a href="classALLLoadBalancer.html#ad7072ce23deba5cb2aaa57a55cdff116">ALLLoadBalancer::readXML</a></div><div class="ttdeci">void readXML(XMLfileUnits &amp;xmlconfig) override</div><div class="ttdef"><b>Definition:</b> ALLLoadBalancer.h:21</div></div>
 <div class="ttc" id="aclassLoadBalancer_html"><div class="ttname"><a href="classLoadBalancer.html">LoadBalancer</a></div><div class="ttdef"><b>Definition:</b> LoadBalancer.h:15</div></div>
@@ -108,7 +108,7 @@ $(function() {
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 4 2026 18:26:06 for ls1-MarDyn by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.2
+Generated on Fri Dec 11 2026 10:55:44 for ls1-MarDyn by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.2
 </small></address>
 </body>
 </html>
