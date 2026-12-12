@@ -1016,6 +1016,10 @@ void LinkedCells::deleteMolecule(ParticleIterator &moleculeIter, const bool& reb
 	}
 }
 
+void LinkedCells::deleteMolecule(RegionParticleIterator &moleculeIter, const bool& rebuildCaches) {
+	deleteMolecule(static_cast<ParticleIterator&>(moleculeIter), rebuildCaches);
+}
+
 double LinkedCells::getEnergy(ParticlePairsHandler* particlePairsHandler, Molecule* m1, CellProcessor& cellProcessorI) {
 	CellProcessor* cellProcessor;
 	if (dynamic_cast<LegacyCellProcessor*>(&cellProcessorI)) {
