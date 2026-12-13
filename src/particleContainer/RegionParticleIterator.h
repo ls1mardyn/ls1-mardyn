@@ -21,8 +21,9 @@
 
 /**
  * Wrapper class for AutoPas' region ContainerIterator.
- * In contrast to the ls1-vanilla version this class does NOT inherit from ParticleIterator.
- * Instead it offers implicit cast operations for compatibility reasons.
+ * In contrast to the ls1-vanilla version this class does NOT inherit from ParticleIterator,
+ * because AutoPas' region and non-region ContainerIterator specializations have different
+ * memory layouts and iteration logic.
  */
 class RegionParticleIterator : public autopas::ContainerIterator<AutoPasSimpleMolecule, true, true> {
 public:
@@ -41,20 +42,6 @@ public:
 	 */
 	RegionParticleIterator(autopas::ContainerIterator<AutoPasSimpleMolecule, true, true>&& parent)
 		: autopas::ContainerIterator<AutoPasSimpleMolecule, true, true>(std::move(parent)){};
-
-	operator ParticleIterator() const{
-		const auto* nonRegionIter = reinterpret_cast<const autopas::ContainerIterator<AutoPasSimpleMolecule, true, false>*>(this);
-		return {*nonRegionIter};
-	}
-
-	operator ParticleIterator() {
-		auto* nonRegionIter = reinterpret_cast<autopas::ContainerIterator<AutoPasSimpleMolecule, true, false>*>(this);
-		return {*nonRegionIter};
-	}
-
-	operator ParticleIterator &() {
-		return *(reinterpret_cast<ParticleIterator *>(this));
-	}
 };
 
 #else

@@ -204,6 +204,8 @@ public:
     /* TODO: Have a look on this */
 	virtual void deleteMolecule(ParticleIterator& moleculeIter, const bool& rebuildCaches) = 0;
 
+	virtual void deleteMolecule(RegionParticleIterator& moleculeIter, const bool& rebuildCaches) = 0;
+
     /* TODO goes into grand canonical ensemble */
 	virtual double getEnergy(ParticlePairsHandler* particlePairsHandler, Molecule* m1, CellProcessor& cellProcessor) = 0;
 
