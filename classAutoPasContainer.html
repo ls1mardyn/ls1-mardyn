@@ -135,6 +135,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:add936f1837f2001669580f63b213cbc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa2476538c11eb8a3f61d2a6be0f3b0c0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAutoPasContainer.html#aa2476538c11eb8a3f61d2a6be0f3b0c0">deleteMolecule</a> (<a class="el" href="classParticleIterator.html">ParticleIterator</a> &amp;moleculeIter, const bool &amp;rebuildCaches) override</td></tr>
 <tr class="separator:aa2476538c11eb8a3f61d2a6be0f3b0c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af19937a0d95afafa4870b937656890f9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAutoPasContainer.html#af19937a0d95afafa4870b937656890f9">deleteMolecule</a> (<a class="el" href="classRegionParticleIterator.html">RegionParticleIterator</a> &amp;moleculeIter, const bool &amp;rebuildCaches) override</td></tr>
+<tr class="separator:af19937a0d95afafa4870b937656890f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a84ca3fba5fa0a5be114ab1aa5c7812ff"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAutoPasContainer.html#a84ca3fba5fa0a5be114ab1aa5c7812ff">getEnergy</a> (<a class="el" href="classParticlePairsHandler.html">ParticlePairsHandler</a> *particlePairsHandler, <a class="el" href="classFullMolecule.html">Molecule</a> *m1, <a class="el" href="classCellProcessor.html">CellProcessor</a> &amp;cellProcessor) override</td></tr>
 <tr class="separator:a84ca3fba5fa0a5be114ab1aa5c7812ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6eccd1cd83bd0123d1e9107417dcb883"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAutoPasContainer.html#a6eccd1cd83bd0123d1e9107417dcb883">updateInnerMoleculeCaches</a> () override</td></tr>
@@ -415,7 +417,7 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <a id="aa2476538c11eb8a3f61d2a6be0f3b0c0" name="aa2476538c11eb8a3f61d2a6be0f3b0c0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa2476538c11eb8a3f61d2a6be0f3b0c0">&#9670;&nbsp;</a></span>deleteMolecule()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2476538c11eb8a3f61d2a6be0f3b0c0">&#9670;&nbsp;</a></span>deleteMolecule() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -427,6 +429,44 @@ Additional Inherited Members</h2></td></tr>
           <td class="memname">void AutoPasContainer::deleteMolecule </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classParticleIterator.html">ParticleIterator</a> &amp;&#160;</td>
+          <td class="paramname"><em>moleculeIter</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const bool &amp;&#160;</td>
+          <td class="paramname"><em>rebuildCaches</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implements <a class="el" href="classParticleContainer.html">ParticleContainer</a>.</p>
+
+</div>
+</div>
+<a id="af19937a0d95afafa4870b937656890f9" name="af19937a0d95afafa4870b937656890f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af19937a0d95afafa4870b937656890f9">&#9670;&nbsp;</a></span>deleteMolecule() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AutoPasContainer::deleteMolecule </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classRegionParticleIterator.html">RegionParticleIterator</a> &amp;&#160;</td>
           <td class="paramname"><em>moleculeIter</em>, </td>
         </tr>
         <tr>
@@ -1015,7 +1055,6 @@ Additional Inherited Members</h2></td></tr>
 <div class="line"> &lt;<span class="keywordtype">extrapolationMethod</span>&gt;<span class="keyword">STRING</span>&lt;/<span class="keywordtype">extrapolationMethod</span>&gt;</div>
 <div class="line"> &lt;<span class="keywordtype">dataLayouts</span>&gt;<span class="keyword">STRINGLIST</span>&lt;/<span class="keywordtype">dataLayouts</span>&gt;</div>
 <div class="line"> &lt;<span class="keywordtype">newton3</span>&gt;<span class="keyword">STRINGLIST</span>&lt;/<span class="keywordtype">newton3</span>&gt;</div>
-<div class="line"> &lt;<span class="keywordtype">tuningAcquisitionFunction</span>&gt;<span class="keyword">STRING</span>&lt;/<span class="keywordtype">tuningAcquisitionFunction</span>&gt;</div>
 <div class="line"> &lt;<span class="keywordtype">maxEvidence</span>&gt;<span class="keyword">INTEGER</span>&lt;/<span class="keywordtype">maxEvidence</span>&gt;</div>
 <div class="line"> &lt;<span class="keywordtype">tuningPhasesWithoutTest</span>&gt;<span class="keyword">INTEGER</span>&lt;/<span class="keywordtype">tuningPhasesWithoutTest</span>&gt;</div>
 <div class="line"> &lt;<span class="keywordtype">evidenceForPrediction</span>&gt;<span class="keyword">INTEGER</span>&lt;/<span class="keywordtype">evidenceForPrediction</span>&gt;</div>
@@ -1392,7 +1431,7 @@ This method has to be implemented in derived classes Precondition: All Particles
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 10:55:45 for ls1-MarDyn by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.2
+Generated on Sun Dec 13 2026 16:12:52 for ls1-MarDyn by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.2
 </small></address>
 </body>
 </html>

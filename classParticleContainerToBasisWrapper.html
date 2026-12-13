@@ -136,6 +136,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setBoundingBox</b> (s
 <tr class="separator:a46d1c2dd284b4c74ce7e35f5dd6e4725"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a617200de222158bf4d44e7d180e80fb6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classParticleContainerToBasisWrapper.html#a617200de222158bf4d44e7d180e80fb6">deleteMolecule</a> (<a class="el" href="classParticleIterator.html">ParticleIterator</a> &amp;moleculeIter, const bool &amp;rebuildCaches) override</td></tr>
 <tr class="separator:a617200de222158bf4d44e7d180e80fb6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abaad6a320ebc30b26f7df346315aa66a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classParticleContainerToBasisWrapper.html#abaad6a320ebc30b26f7df346315aa66a">deleteMolecule</a> (<a class="el" href="classRegionParticleIterator.html">RegionParticleIterator</a> &amp;moleculeIter, const bool &amp;rebuildCaches) override</td></tr>
+<tr class="separator:abaad6a320ebc30b26f7df346315aa66a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8e63c1b6c6ea68e0b1c9cefe0350980c"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classParticleContainerToBasisWrapper.html#a8e63c1b6c6ea68e0b1c9cefe0350980c">getEnergy</a> (<a class="el" href="classParticlePairsHandler.html">ParticlePairsHandler</a> *particlePairsHandler, <a class="el" href="classFullMolecule.html">Molecule</a> *m1, <a class="el" href="classCellProcessor.html">CellProcessor</a> &amp;cellProcessor) override</td></tr>
 <tr class="separator:a8e63c1b6c6ea68e0b1c9cefe0350980c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8421127783f317316ec1f864a170b7dd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classParticleContainerToBasisWrapper.html#a8421127783f317316ec1f864a170b7dd">updateInnerMoleculeCaches</a> () override</td></tr>
@@ -358,7 +360,7 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <a id="a617200de222158bf4d44e7d180e80fb6" name="a617200de222158bf4d44e7d180e80fb6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a617200de222158bf4d44e7d180e80fb6">&#9670;&nbsp;</a></span>deleteMolecule()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a617200de222158bf4d44e7d180e80fb6">&#9670;&nbsp;</a></span>deleteMolecule() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -370,6 +372,44 @@ Additional Inherited Members</h2></td></tr>
           <td class="memname">void ParticleContainerToBasisWrapper::deleteMolecule </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classParticleIterator.html">ParticleIterator</a> &amp;&#160;</td>
+          <td class="paramname"><em>moleculeIter</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const bool &amp;&#160;</td>
+          <td class="paramname"><em>rebuildCaches</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implements <a class="el" href="classParticleContainer.html">ParticleContainer</a>.</p>
+
+</div>
+</div>
+<a id="abaad6a320ebc30b26f7df346315aa66a" name="abaad6a320ebc30b26f7df346315aa66a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abaad6a320ebc30b26f7df346315aa66a">&#9670;&nbsp;</a></span>deleteMolecule() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ParticleContainerToBasisWrapper::deleteMolecule </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classRegionParticleIterator.html">RegionParticleIterator</a> &amp;&#160;</td>
           <td class="paramname"><em>moleculeIter</em>, </td>
         </tr>
         <tr>
@@ -1230,7 +1270,7 @@ This method has to be implemented in derived classes Precondition: All Particles
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 10:55:47 for ls1-MarDyn by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.2
+Generated on Sun Dec 13 2026 16:12:54 for ls1-MarDyn by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.2
 </small></address>
 </body>
 </html>

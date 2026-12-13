@@ -152,6 +152,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>update_via_sliced_tra
 <tr class="separator:a6fbbede9c3cc20a146eb0510d2a4c8f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6d1a7aabd6a5bbf7f293bb1ad910cbaa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLinkedCells.html#a6d1a7aabd6a5bbf7f293bb1ad910cbaa">deleteMolecule</a> (<a class="el" href="classParticleIterator.html">ParticleIterator</a> &amp;moleculeIter, const bool &amp;rebuildCaches) override</td></tr>
 <tr class="separator:a6d1a7aabd6a5bbf7f293bb1ad910cbaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd9b6d989711721f4b17042f08d9ecdd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLinkedCells.html#abd9b6d989711721f4b17042f08d9ecdd">deleteMolecule</a> (<a class="el" href="classRegionParticleIterator.html">RegionParticleIterator</a> &amp;moleculeIter, const bool &amp;rebuildCaches) override</td></tr>
+<tr class="separator:abd9b6d989711721f4b17042f08d9ecdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6e17e918d595813f8498903ec1859aa9"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLinkedCells.html#a6e17e918d595813f8498903ec1859aa9">getEnergy</a> (<a class="el" href="classParticlePairsHandler.html">ParticlePairsHandler</a> *particlePairsHandler, <a class="el" href="classFullMolecule.html">Molecule</a> *m1, <a class="el" href="classCellProcessor.html">CellProcessor</a> &amp;cellProcessor) override</td></tr>
 <tr class="separator:a6e17e918d595813f8498903ec1859aa9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a83ca3d4f1d5e416558fa387453585236"><td class="memItemLeft" align="right" valign="top"><a id="a83ca3d4f1d5e416558fa387453585236" name="a83ca3d4f1d5e416558fa387453585236"></a>
@@ -469,7 +471,7 @@ But the corners of this class have to include the halo cells. </p><dl class="par
 </div>
 </div>
 <a id="a6d1a7aabd6a5bbf7f293bb1ad910cbaa" name="a6d1a7aabd6a5bbf7f293bb1ad910cbaa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6d1a7aabd6a5bbf7f293bb1ad910cbaa">&#9670;&nbsp;</a></span>deleteMolecule()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d1a7aabd6a5bbf7f293bb1ad910cbaa">&#9670;&nbsp;</a></span>deleteMolecule() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -481,6 +483,44 @@ But the corners of this class have to include the halo cells. </p><dl class="par
           <td class="memname">void LinkedCells::deleteMolecule </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classParticleIterator.html">ParticleIterator</a> &amp;&#160;</td>
+          <td class="paramname"><em>moleculeIter</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const bool &amp;&#160;</td>
+          <td class="paramname"><em>rebuildCaches</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implements <a class="el" href="classParticleContainer.html">ParticleContainer</a>.</p>
+
+</div>
+</div>
+<a id="abd9b6d989711721f4b17042f08d9ecdd" name="abd9b6d989711721f4b17042f08d9ecdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd9b6d989711721f4b17042f08d9ecdd">&#9670;&nbsp;</a></span>deleteMolecule() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LinkedCells::deleteMolecule </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classRegionParticleIterator.html">RegionParticleIterator</a> &amp;&#160;</td>
           <td class="paramname"><em>moleculeIter</em>, </td>
         </tr>
         <tr>
@@ -1466,7 +1506,7 @@ Only forces on the Molecules which are in the inner and boundary region have to 
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 10:55:46 for ls1-MarDyn by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.2
+Generated on Sun Dec 13 2026 16:12:53 for ls1-MarDyn by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.2
 </small></address>
 </body>
 </html>
